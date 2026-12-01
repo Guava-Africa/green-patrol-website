@@ -14,7 +14,7 @@ export default function Navbar() {
     const dropdownRef = useRef<HTMLDivElement>(null)
     const pathname = usePathname()
     const green1 = '#0f4d36'
-    const green2 = '#c8e6d4'
+    const green2 = 'var(--gold)'
 
     useEffect(() => {
         const handleScroll = () => {
@@ -62,7 +62,7 @@ export default function Navbar() {
 
     return (
         <>
-            <motion.div
+            <motion.nav aria-label="Main navigation" className="site-nav"
                 initial={{ y: -100 }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.5 }}
@@ -77,23 +77,20 @@ export default function Navbar() {
                     width: '100%',
                     boxSizing: 'border-box',
                     zIndex: 1000,
-                    backgroundColor: scrolled ? 'rgba(10, 37, 26, 0.95)' : 'transparent',
+                    backgroundColor: scrolled ? 'rgba(13, 36, 27, 0.97)' : 'var(--forest)',
                     backdropFilter: scrolled ? 'blur(10px)' : 'none',
-                    borderBottom: scrolled ? `1px solid ${green2}20` : 'none',
+                    borderBottom: scrolled ? `1px solid rgba(239, 183, 94, 0.25)` : 'none',
                     transition: 'all 0.3s ease'
                 }}
             >
-                <Link href="/" style={{ display: 'flex', alignItems: 'center' }}>
+                <Link href="/" className="site-brand">
                     <Image
                         src={Logo}
-                        alt='GreenPatrol Logo'
-                        height={isMobile ? (scrolled ? 55 : 65) : (scrolled ? 80 : 110)}
-                        style={{
-                            height: 'auto',
-                            width: 'auto',
-                            transition: 'height 0.3s ease'
-                        }}
+                        alt=""
+                        height={76}
+                        className="site-brand-logo"
                     />
+                    <span>Green Patrol</span>
                 </Link>
 
                 {/* Desktop Navigation - ALL ITEMS ALIGNED */}
@@ -225,7 +222,7 @@ export default function Navbar() {
                                         backgroundColor: 'rgba(10, 37, 26, 0.98)',
                                         backdropFilter: 'blur(12px)',
                                         borderRadius: '12px',
-                                        border: `1px solid ${green2}30`,
+                                        border: '1px solid rgba(239, 183, 94, 0.25)',
                                         overflow: 'hidden',
                                         boxShadow: '0 10px 25px -5px rgba(0,0,0,0.3)'
                                     }}>
@@ -238,7 +235,7 @@ export default function Navbar() {
                                                 textDecoration: 'none',
                                                 fontSize: '14px',
                                                 transition: 'all 0.2s ease',
-                                                borderBottom: `1px solid ${green2}20`,
+                                                borderBottom: `1px solid rgba(239, 183, 94, 0.25)`,
                                                 position: 'relative'
                                             }}
                                         >
@@ -360,11 +357,11 @@ export default function Navbar() {
                         }} />
                     </button>
                 )}
-            </motion.div>
+            </motion.nav>
 
             {/* Mobile Menu Overlay */}
             {isMobile && mobileMenuOpen && (
-                <motion.div
+                <motion.div className="mobile-menu"
                     initial={{ opacity: 0, x: '100%' }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: '100%' }}
@@ -375,7 +372,7 @@ export default function Navbar() {
                         right: 0,
                         width: '100%',
                         height: '100vh',
-                        backgroundColor: 'white',
+                        backgroundColor: 'var(--paper)',
                         zIndex: 999,
                         display: 'flex',
                         flexDirection: 'column',

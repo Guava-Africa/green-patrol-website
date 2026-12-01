@@ -3,8 +3,7 @@ import { motion } from 'framer-motion'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
-import { FaShieldAlt, FaCrosshairs, FaSearch, FaUserShield, FaVideo, FaDog } from 'react-icons/fa'
-import { GiSwordman, GiPoliceBadge } from 'react-icons/gi'
+import { LuCctv, LuPawPrint, LuSearch, LuShield, LuSiren, LuUserRoundCheck } from 'react-icons/lu'
 
 export default function ServicesPage() {
     const green1 = '#0f4d36'
@@ -14,37 +13,37 @@ export default function ServicesPage() {
         {
             title: 'Static Guards',
             desc: 'Professional on-site security personnel for constant vigilance at your location. Our guards are trained to monitor, report, and respond to any security concerns.',
-            icon: <GiPoliceBadge size={48} color={green1} />,
+            icon: <LuShield size={32} aria-hidden="true" color={green1} />,
             features: ['24/7 Presence', 'Access Control', 'Incident Reporting', 'Patrol Services']
         },
         {
             title: 'Armed Guards',
             desc: 'Highly trained armed professionals for high-risk security situations. Licensed and certified with extensive experience in threat assessment.',
-            icon: <GiSwordman size={48} color={green1} />,
+            icon: <LuSiren size={32} aria-hidden="true" color={green1} />,
             features: ['Firearms Trained', 'Tactical Response', 'Risk Assessment', 'Emergency Protocols']
         },
         {
             title: 'Canine Security',
             desc: 'Trained K-9 units for enhanced detection and patrol capabilities. Dogs trained in explosive detection, tracking, and apprehension.',
-            icon: <FaDog size={48} color={green1} />,
+            icon: <LuPawPrint size={32} aria-hidden="true" color={green1} />,
             features: ['Explosive Detection', 'Patrol K9', 'Search Operations', 'Handler Teams']
         },
         {
             title: 'VIP Protection',
             desc: 'Executive protection services for high-profile individuals and events. Personal security details trained in advance security protocols.',
-            icon: <FaUserShield size={48} color={green1} />,
+            icon: <LuUserRoundCheck size={32} aria-hidden="true" color={green1} />,
             features: ['Close Protection', 'Route Security', 'Event Security', 'Advance Work']
         },
         {
             title: 'Investigations',
             desc: 'Professional investigative services designed to uncover facts, gather evidence, and support informed decision-making for businesses and individuals.',
-            icon: <FaSearch size={48} color={green1} />,
+            icon: <LuSearch size={32} aria-hidden="true" color={green1} />,
             features: ['Private Investigations', 'Surveillance Operations', 'Background Checks', 'Fraud Investigations']
         },
         {
             title: 'Digital Surveillance',
             desc: 'Monitoring support that improves visibility, escalation and response coordination. 24/7 surveillance with instant alert capabilities.',
-            icon: <FaVideo size={48} color={green1} />,
+            icon: <LuCctv size={32} aria-hidden="true" color={green1} />,
             features: ['Remote Monitoring', 'Motion Detection', 'Cloud Storage', 'Mobile Access']
         },
     ]
@@ -52,7 +51,7 @@ export default function ServicesPage() {
     const styles = {
         heroSection: {
             padding: '120px 20px 60px',
-            background: `linear-gradient(135deg, ${green1}, #0a251a)`,
+            background: 'var(--dark-panel)',
             color: 'white'
         },
         heroTitle: {
@@ -79,7 +78,7 @@ export default function ServicesPage() {
             margin: '0 auto'
         },
         serviceCard: {
-            backgroundColor: '#f8f8f8',
+            backgroundColor: 'var(--cream)',
             padding: 'clamp(25px, 5vw, 35px)',
             borderRadius: '20px',
             border: `1px solid ${green2}`,
@@ -110,7 +109,7 @@ export default function ServicesPage() {
         },
         ctaSection: {
             padding: 'clamp(40px, 8vw, 80px) clamp(20px, 5vw, 50px)',
-            backgroundColor: '#f0f7f3',
+            backgroundColor: 'var(--sand)',
             textAlign: 'center' as const
         },
         ctaTitle: {
@@ -151,16 +150,16 @@ export default function ServicesPage() {
 
     return (
         <div style={{
-            fontFamily: 'Inter, sans-serif',
+            fontFamily: 'inherit',
             margin: 0,
             padding: 0,
-            backgroundColor: 'white',
+            backgroundColor: 'var(--paper)',
             overflowX: 'hidden'
         }}>
             <Navbar />
 
             {/* Hero Section */}
-            <section style={styles.heroSection}>
+            <section className="interior-hero" style={styles.heroSection}>
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -188,6 +187,7 @@ export default function ServicesPage() {
                             transition={{ delay: index * 0.05 }}
                             viewport={{ once: true }}
                             whileHover={{ y: -8, boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}
+                            className="service-detail-card"
                             style={styles.serviceCard}
                         >
                             <div style={styles.serviceIcon}>{service.icon}</div>

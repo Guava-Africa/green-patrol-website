@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { LuEye, LuTarget, LuUserRound } from 'react-icons/lu'
 import Image from 'next/image'
 
 export default function AboutPage() {
@@ -25,49 +26,33 @@ export default function AboutPage() {
             name: 'Eng. Tafadzwa Muguti',
             title: 'Group Chairman',
             quote: '"Security is not just about protecting assets — it\'s about protecting dreams, families, and futures. At GreenPatrol, we build trust through action, not promises."',
-            image: '/chairman.jpg'
+            image: 'https://pbs.twimg.com/profile_images/1310798303630626816/NI4WFGq4_400x400.jpg'
         },
         generalManager: {
             name: 'Issac Zhou',
-            title: 'General Manager',
-            image: '/gm.jpg'
+            title: 'Acting General Manager',
+            image: '/acting-general-manager.png'
         },
-        managers: [
-            {
-                name: 'Sarah Moyo',
-                title: 'Operations Manager',
-                bio: 'Expert in security logistics and tactical deployment with over 10 years of field experience.',
-                image: '/manager1.jpg'
-            },
-            {
-                name: 'David Ncube',
-                title: 'Training & Compliance Manager',
-                bio: 'Certified security trainer with international certification in risk management.',
-                image: '/manager2.jpg'
-            },
-            {
-                name: 'Patricia Zhou',
-                title: 'Client Relations Manager',
-                bio: 'Ensuring seamless communication and client satisfaction with a customer-first approach.',
-                image: '/manager3.jpg'
-            }
-        ]
+        operationsManager: {
+            name: 'Sarah Moyo',
+            title: 'Operations Manager'
+        }
     }
 
     return (
         <div style={{
-            fontFamily: 'Inter, sans-serif',
+            fontFamily: 'inherit',
             margin: 0,
             padding: 0,
-            backgroundColor: 'white',
+            backgroundColor: 'var(--paper)',
             overflowX: 'hidden'
         }}>
             <Navbar />
 
             {/* Hero Section */}
-            <section style={{
+            <section className="interior-hero" style={{
                 padding: isMobile ? '100px 20px 60px' : '150px 50px 80px',
-                background: `linear-gradient(135deg, ${green1}, #0a251a)`,
+                background: 'var(--dark-panel)',
                 color: 'white'
             }}>
                 <motion.div
@@ -96,12 +81,21 @@ export default function AboutPage() {
                 </motion.div>
             </section>
 
-            {/* Message from Chairman - LARGEST IMAGE with rounded-lg */}
+            {/* Leadership Team */}
             <section style={{
                 padding: isMobile ? '60px 20px' : '80px 50px',
-                backgroundColor: '#f0f7f3'
+                backgroundColor: 'var(--sand)'
             }}>
                 <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
+                    <h2 style={{
+                        textAlign: 'center',
+                        color: green1,
+                        fontSize: isMobile ? '28px' : '36px',
+                        fontWeight: '700',
+                        marginBottom: isMobile ? '30px' : '40px'
+                    }}>
+                        Meet Our Leadership Team
+                    </h2>
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -133,12 +127,12 @@ export default function AboutPage() {
                                 position: 'relative'
                             }}>
                                 {/* Image placeholder - uncomment when image is available */}
-                                {/* <Image
+                                 <Image
                                     src={leadershipTeam.chairman.image}
                                     alt={leadershipTeam.chairman.name}
                                     fill
                                     style={{ objectFit: 'cover' }}
-                                /> */}
+                                /> 
                                 <div style={{
                                     width: '100%',
                                     height: '100%',
@@ -149,7 +143,7 @@ export default function AboutPage() {
                                     fontSize: isMobile ? '70px' : '110px',
                                     color: 'white'
                                 }}>
-                                    👤
+                                    <LuUserRound size="1em" aria-hidden="true" />
                                 </div>
                             </div>
                             <h3 style={{
@@ -208,14 +202,7 @@ export default function AboutPage() {
                             </div>
                         </div>
                     </motion.div>
-                </div>
-            </section>
 
-            {/* General Manager Section - Image Only */}
-            <section style={{
-                padding: isMobile ? '60px 20px' : '80px 50px'
-            }}>
-                <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
@@ -224,56 +211,26 @@ export default function AboutPage() {
                             textAlign: 'center',
                             backgroundColor: 'white',
                             borderRadius: '20px',
+                            width: isMobile ? '100%' : '50%',
+                            margin: '24px auto 0',
                             padding: isMobile ? '40px 20px' : '50px',
                             boxShadow: '0 5px 25px rgba(0,0,0,0.05)',
                             border: `1px solid ${green2}`
                         }}
                     >
-                        <h2 style={{
-                            fontSize: isMobile ? '24px' : '32px',
-                            color: green1,
-                            marginBottom: '30px'
-                        }}>
-                            Meet Our General Manager
-                        </h2>
-                        
-                        {/* GM Image */}
                         <div style={{
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
                             justifyContent: 'center'
                         }}>
-                            <div style={{
-                                width: isMobile ? '180px' : '220px',
-                                height: isMobile ? '180px' : '220px',
-                                borderRadius: '50%',
-                                overflow: 'hidden',
-                                backgroundColor: green2,
-                                border: `3px solid ${green1}`,
-                                margin: '0 auto',
-                                position: 'relative'
-                            }}>
-                                {/* Image placeholder - uncomment when image is available */}
-                                {/* <Image
-                                    src={leadershipTeam.generalManager.image}
-                                    alt={leadershipTeam.generalManager.name}
-                                    fill
-                                    style={{ objectFit: 'cover' }}
-                                /> */}
-                                <div style={{
-                                    width: '100%',
-                                    height: '100%',
-                                    background: `linear-gradient(135deg, ${green2}, ${green1}20)`,
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    fontSize: isMobile ? '60px' : '80px',
-                                    color: green1
-                                }}>
-                                    👨‍💼
-                                </div>
-                            </div>
+                            <Image
+                                src={leadershipTeam.generalManager.image}
+                                alt={leadershipTeam.generalManager.name}
+                                width={447}
+                                height={402}
+                                style={{ width: '100%', maxWidth: '240px', height: 'auto', borderRadius: '8px' }}
+                            />
                             <h3 style={{
                                 fontSize: isMobile ? '22px' : '26px',
                                 color: green1,
@@ -291,122 +248,18 @@ export default function AboutPage() {
                             </p>
                         </div>
                     </motion.div>
-                </div>
-            </section>
 
-            {/* Managers Section - Properly Aligned */}
-            <section style={{
-                padding: isMobile ? '40px 20px 60px' : '60px 50px 80px',
-                backgroundColor: '#f8fbf9'
-            }}>
-                <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        style={{ textAlign: 'center', marginBottom: isMobile ? '40px' : '60px' }}
-                    >
-                        <h2 style={{
-                            fontSize: isMobile ? '28px' : '36px',
-                            color: green1,
-                            marginBottom: '15px'
-                        }}>
-                            Our Leadership Team
-                        </h2>
-                        <p style={{
-                            fontSize: isMobile ? '15px' : '16px',
-                            color: '#666',
-                            maxWidth: '600px',
-                            margin: '0 auto'
-                        }}>
-                            Dedicated professionals committed to your safety
-                        </p>
-                    </motion.div>
-
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
-                        gap: isMobile ? '30px' : '30px',
-                        alignItems: 'stretch'
+                    <div className="operations-manager-card mt-2" style={{
+                        textAlign: 'center',
+                        backgroundColor: 'white',
+                        border: `1px solid ${green2}`
                     }}>
-                        {leadershipTeam.managers.map((manager, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.1 }}
-                                viewport={{ once: true }}
-                                style={{
-                                    backgroundColor: 'white',
-                                    borderRadius: '20px',
-                                    padding: isMobile ? '30px 20px' : '35px 25px',
-                                    textAlign: 'center',
-                                    boxShadow: '0 5px 20px rgba(0,0,0,0.05)',
-                                    border: `1px solid ${green2}30`,
-                                    transition: 'transform 0.3s ease, box-shadow 0.3s ease',
-                                    height: '100%',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    alignItems: 'center'
-                                }}
-                                whileHover={{ y: -5, boxShadow: '0 15px 35px rgba(0,0,0,0.1)' }}
-                            >
-                                <div style={{
-                                    width: isMobile ? '130px' : '160px',
-                                    height: isMobile ? '130px' : '160px',
-                                    borderRadius: '50%',
-                                    overflow: 'hidden',
-                                    backgroundColor: green2,
-                                    margin: '0 auto 20px',
-                                    border: `3px solid ${green1}`,
-                                    position: 'relative'
-                                }}>
-                                    {/* Image placeholder - uncomment when image is available */}
-                                    {/* <Image
-                                        src={manager.image}
-                                        alt={manager.name}
-                                        fill
-                                        style={{ objectFit: 'cover' }}
-                                    /> */}
-                                    <div style={{
-                                        width: '100%',
-                                        height: '100%',
-                                        background: `linear-gradient(135deg, ${green2}, ${green1}10)`,
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        fontSize: isMobile ? '50px' : '65px',
-                                        color: green1
-                                    }}>
-                                        {index === 0 ? '👩‍💼' : index === 1 ? '👨‍🏫' : '👩‍💻'}
-                                    </div>
-                                </div>
-                                <h3 style={{
-                                    fontSize: isMobile ? '18px' : '20px',
-                                    color: green1,
-                                    marginBottom: '8px',
-                                    fontWeight: '700'
-                                }}>
-                                    {manager.name}
-                                </h3>
-                                <p style={{
-                                    fontSize: isMobile ? '13px' : '14px',
-                                    color: green1,
-                                    fontWeight: '600',
-                                    marginBottom: '15px'
-                                }}>
-                                    {manager.title}
-                                </p>
-                                <p style={{
-                                    fontSize: isMobile ? '13px' : '14px',
-                                    color: '#666',
-                                    lineHeight: '1.6',
-                                    margin: 0
-                                }}>
-                                    {manager.bio}
-                                </p>
-                            </motion.div>
-                        ))}
+                        <h3 style={{ color: green1, fontSize: '22px', lineHeight: '1.2', fontWeight: '700' }}>
+                            {leadershipTeam.operationsManager.title}
+                        </h3>
+                        <p style={{ color: green1, fontWeight: '600', marginTop: '8px' }}>
+                            {leadershipTeam.operationsManager.name}
+                        </p>
                     </div>
                 </div>
             </section>
@@ -453,7 +306,7 @@ export default function AboutPage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         style={{
-                            backgroundColor: '#f8f8f8',
+                            backgroundColor: 'var(--cream)',
                             padding: isMobile ? '30px 20px' : '40px',
                             borderRadius: '12px',
                             border: `1px solid ${green2}`
@@ -548,7 +401,7 @@ export default function AboutPage() {
             {/* Mission & Vision */}
             <section style={{
                 padding: isMobile ? '40px 20px' : '60px 50px',
-                backgroundColor: '#f0f7f3'
+                backgroundColor: 'var(--sand)'
             }}>
                 <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
                     <div style={{
@@ -563,7 +416,7 @@ export default function AboutPage() {
                                             people, property and the environment while being
                                             recognised for professionalism, integrity and service
                                             excellence`,
-                                icon: '🎯'
+                                Icon: LuTarget
                             },
                             {
                                 title: 'OUR VISION',
@@ -571,7 +424,7 @@ export default function AboutPage() {
                                         businesses, organisations and individuals seeking
                                         reliable, effective and environmentally responsible
                                         security solutions.`,
-                                icon: '👁️'
+                                Icon: LuEye
                             }
                         ].map((item, index) => (
                             <motion.div
@@ -588,7 +441,7 @@ export default function AboutPage() {
                                     boxShadow: '0 4px 20px rgba(0,0,0,0.05)'
                                 }}
                             >
-                                <div style={{ fontSize: isMobile ? '40px' : '48px', marginBottom: '20px' }}>{item.icon}</div>
+                                <item.Icon className="about-card-icon" size={32} color={green1} aria-hidden="true" />
                                 <h3 style={{
                                     fontSize: isMobile ? '22px' : '24px',
                                     color: green1,

@@ -3,12 +3,7 @@ import { motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { IoEyeSharp } from 'react-icons/io5'
-import { IoShieldCheckmarkSharp } from 'react-icons/io5'
-import { IoWarningSharp } from 'react-icons/io5'
-import { IoFlashSharp } from 'react-icons/io5'
-import { IoLinkSharp } from 'react-icons/io5'
-import { IoDiamondSharp } from 'react-icons/io5'
+import { LuEye, LuGem, LuHandshake } from 'react-icons/lu'
 
 export default function CorporateGovernancePage() {
     const [isMobile, setIsMobile] = useState(false)
@@ -26,18 +21,18 @@ export default function CorporateGovernancePage() {
 
     return (
         <div style={{
-            fontFamily: 'Inter, sans-serif',
+            fontFamily: 'inherit',
             margin: 0,
             padding: 0,
-            backgroundColor: 'white',
+            backgroundColor: 'var(--paper)',
             overflowX: 'hidden'
         }}>
             <Navbar />
 
             {/* Hero Section */}
-            <section style={{
+            <section className="interior-hero" style={{
                 padding: isMobile ? '100px 20px 60px' : '150px 50px 80px',
-                background: `linear-gradient(135deg, ${green1}, #0a251a)`,
+                background: 'var(--dark-panel)',
                 color: 'white'
             }}>
                 <motion.div
@@ -76,7 +71,7 @@ export default function CorporateGovernancePage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         style={{
-                            backgroundColor: '#f8fbf9',
+                            backgroundColor: 'var(--sand)',
                             padding: isMobile ? '30px 20px' : '50px',
                             borderRadius: '20px',
                             border: `1px solid ${green2}`,
@@ -136,17 +131,17 @@ export default function CorporateGovernancePage() {
                             {
                                 title: 'TRANSPARENCY',
                                 description: 'Open communication and clear reporting structures',
-                                icon: <IoEyeSharp size={isMobile ? 40 : 48} color={green1} />
+                                icon: <LuEye size={32} aria-hidden="true" color={green1} />
                             },
                             {
                                 title: 'ACCOUNTABILITY',
                                 description: 'Clear responsibility at every level of management',
-                                icon: <IoLinkSharp size={isMobile ? 40 : 48} color={green1} />
+                                icon: <LuHandshake size={32} aria-hidden="true" color={green1} />
                             },
                             {
                                 title: 'ETHICAL LEADERSHIP',
                                 description: 'Leading with integrity and moral responsibility',
-                                icon: <IoDiamondSharp size={isMobile ? 40 : 48} color={green1} />
+                                icon: <LuGem size={32} aria-hidden="true" color={green1} />
                             }
                         ].map((item, index) => (
                             <motion.div

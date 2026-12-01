@@ -1,6 +1,7 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
+import { LuMapPin, LuPhone } from 'react-icons/lu'
 import { useState, useEffect } from 'react'
 import Logo from '@/public/logo.png'
 
@@ -29,8 +30,8 @@ export default function Footer() {
     }
 
     return (
-        <footer style={{
-            backgroundColor: '#0a251a',
+        <footer className="site-footer" style={{
+            backgroundColor: 'var(--forest)',
             color: 'white',
             padding: isMobile ? '50px 20px 20px' : isTablet ? '60px 30px 25px' : '80px 50px 30px'
         }}>
@@ -96,7 +97,7 @@ export default function Footer() {
                             flexDirection: isMobile ? 'column' : 'row',
                             textAlign: isMobile ? 'center' : 'left'
                         }}>
-                            <span style={{ color: green2, fontSize: '20px' }}>📍</span>
+                            <LuMapPin color={green2} size={20} aria-hidden="true" />
                             <div>
                                 <p style={{ color: '#aaa', margin: 0, fontSize: isMobile ? '14px' : '16px' }}>Head Office</p>
                                 <p style={{ color: 'white', margin: '5px 0 0 0', fontSize: isMobile ? '14px' : '16px' }}>
@@ -114,7 +115,7 @@ export default function Footer() {
                             flexDirection: isMobile ? 'column' : 'row',
                             textAlign: isMobile ? 'center' : 'left'
                         }}>
-                            <span style={{ color: green2, fontSize: '20px' }}>📞</span>
+                            <LuPhone color={green2} size={20} aria-hidden="true" />
                             <div>
                                 <p style={{ color: '#aaa', margin: 0, fontSize: isMobile ? '14px' : '16px' }}>Phone numbers</p>
                                 <p style={{ color: 'white', margin: '5px 0 0 0', fontSize: isMobile ? '14px' : '16px' }}>+263 242 257 156/7</p>
@@ -175,7 +176,7 @@ export default function Footer() {
                 flexDirection: isMobile ? 'column' : isTablet ? 'column' : 'row',
                 justifyContent: 'space-between',
                 alignItems: isMobile ? 'center' : 'center',
-                color: '#666',
+                color: '#c7c0ad',
                 fontSize: isMobile ? '12px' : isTablet ? '13px' : '14px',
                 textAlign: isMobile ? 'center' : 'left',
                 gap: isMobile ? '10px' : isTablet ? '15px' : '0'

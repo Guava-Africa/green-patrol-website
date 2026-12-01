@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { useState, useEffect } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { LuClock, LuMail, LuMapPin, LuPhone } from 'react-icons/lu'
 
 export default function ContactPage() {
     const [isMobile, setIsMobile] = useState(false)
@@ -22,18 +23,18 @@ export default function ContactPage() {
 
     return (
         <div style={{
-            fontFamily: 'Inter, sans-serif',
+            fontFamily: 'inherit',
             margin: 0,
             padding: 0,
-            backgroundColor: 'white',
+            backgroundColor: 'var(--paper)',
             overflowX: 'hidden'
         }}>
             <Navbar />
 
             {/* Hero Section */}
-            <section style={{
+            <section className="interior-hero" style={{
                 padding: isMobile ? '100px 20px 60px' : isTablet ? '120px 30px 70px' : '150px 50px 80px',
-                background: `linear-gradient(135deg, ${green1}, #0a251a)`,
+                background: 'var(--dark-panel)',
                 color: 'white'
             }}>
                 <motion.div
@@ -90,7 +91,7 @@ export default function ContactPage() {
                         }}>
                             {/* Address Section */}
                             <div style={{
-                                backgroundColor: '#f8f8f8',
+                                backgroundColor: 'var(--cream)',
                                 padding: isMobile ? '25px 20px' : '30px',
                                 borderRadius: '12px',
                                 border: `1px solid ${green2}`
@@ -102,7 +103,7 @@ export default function ContactPage() {
                                     borderBottom: `2px solid ${green2}`,
                                     paddingBottom: '10px'
                                 }}>
-                                    📍 Our Locations
+                                    <LuMapPin className="heading-icon" size={22} aria-hidden="true" /> Our Locations
                                 </h3>
 
                                 <div style={{ marginBottom: '30px' }}>
@@ -141,7 +142,7 @@ export default function ContactPage() {
 
                             {/* Phone Numbers Section */}
                             <div style={{
-                                backgroundColor: '#f8f8f8',
+                                backgroundColor: 'var(--cream)',
                                 padding: isMobile ? '25px 20px' : '30px',
                                 borderRadius: '12px',
                                 border: `1px solid ${green2}`
@@ -153,7 +154,7 @@ export default function ContactPage() {
                                     borderBottom: `2px solid ${green2}`,
                                     paddingBottom: '10px'
                                 }}>
-                                    📞 Call Us
+                                    <LuPhone className="heading-icon" size={22} aria-hidden="true" /> Call Us
                                 </h3>
 
                                 <div style={{ marginBottom: '25px' }}>
@@ -183,7 +184,7 @@ export default function ContactPage() {
                         }}>
                             {/* Email Section */}
                             <div style={{
-                                backgroundColor: '#f8f8f8',
+                                backgroundColor: 'var(--cream)',
                                 padding: isMobile ? '25px 20px' : '30px',
                                 borderRadius: '12px',
                                 border: `1px solid ${green2}`
@@ -195,7 +196,7 @@ export default function ContactPage() {
                                     borderBottom: `2px solid ${green2}`,
                                     paddingBottom: '10px'
                                 }}>
-                                    ✉️ Email Us
+                                    <LuMail className="heading-icon" size={22} aria-hidden="true" /> Email Us
                                 </h3>
                                 <p style={{
                                     color: '#666',
@@ -209,7 +210,7 @@ export default function ContactPage() {
 
                             {/* Business Hours Section */}
                             <div style={{
-                                backgroundColor: '#f8f8f8',
+                                backgroundColor: 'var(--cream)',
                                 padding: isMobile ? '25px 20px' : '30px',
                                 borderRadius: '12px',
                                 border: `1px solid ${green2}`
@@ -221,7 +222,7 @@ export default function ContactPage() {
                                     borderBottom: `2px solid ${green2}`,
                                     paddingBottom: '10px'
                                 }}>
-                                    🕒 Business Hours
+                                    <LuClock className="heading-icon" size={22} aria-hidden="true" /> Business Hours
                                 </h3>
                                 <div style={{
                                     color: '#666',

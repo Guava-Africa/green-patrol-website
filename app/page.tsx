@@ -4,11 +4,8 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import Image from 'next/image'
-import Hero from '@/public/hero.png'
-// Import professional icons from react-icons
-import { FaShieldAlt, FaCrosshairs, FaSearch, FaUserSecret, FaDog, FaVideo } from 'react-icons/fa'
-import { GiSwordman, GiPoliceBadge, GiTargeting } from 'react-icons/gi'
-import { MdSecurity } from 'react-icons/md'
+import PatrolTeam from '@/public/20260507_101313.webp'
+import { LuCctv, LuCheck, LuClipboardCheck, LuPawPrint, LuRadio, LuSearch, LuShield, LuShieldCheck, LuSiren, LuUserRoundCheck } from 'react-icons/lu'
 
 export default function Home() {
   const green1 = '#0f4d36'
@@ -16,232 +13,61 @@ export default function Home() {
 
   // Professional icon components for services
   const serviceIcons = [
-    <GiPoliceBadge size={48} color={green1} />,
-    <GiSwordman size={48} color={green1} />,
-    <FaSearch size={48} color={green1} />,
-    <FaUserSecret size={48} color={green1} />,
-    <FaDog size={48} color={green1} />,
-    <FaVideo size={48} color={green1} />
+    <LuShield size={32} aria-hidden="true" color={green1} />,
+    <LuSiren size={32} aria-hidden="true" color={green1} />,
+    <LuSearch size={32} aria-hidden="true" color={green1} />,
+    <LuUserRoundCheck size={32} aria-hidden="true" color={green1} />,
+    <LuPawPrint size={32} aria-hidden="true" color={green1} />,
+    <LuCctv size={32} aria-hidden="true" color={green1} />
   ]
 
   return (
     <div style={{
-      fontFamily: 'Inter, sans-serif',
       margin: 0,
       padding: 0,
       backgroundColor: '#0a251a'
     }}>
       <Navbar />
+      <main>
 
-      {/* Hero Section */}
-      <section style={{
-        minHeight: '90vh',
-        background: `radial-gradient(ellipse at 20% 40%, #0e3b2a, #071a12)`,
-        position: 'relative',
-        overflow: 'hidden',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '3rem 1.5rem'
-      }}>
-        {/* Abstract background pattern */}
-        <div style={{
-          position: 'absolute',
-          inset: 0,
-          opacity: 0.03,
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z'/%3E%3C/svg%3E")`,
-          backgroundRepeat: 'repeat',
-          backgroundSize: '48px',
-          pointerEvents: 'none'
-        }} />
-
-        {/* Soft ambient glows */}
-        <motion.div
-          animate={{ scale: [1, 1.1, 1], opacity: [0.08, 0.12, 0.08] }}
-          transition={{ duration: 8, repeat: Infinity }}
-          style={{
-            position: 'absolute',
-            right: '-10%',
-            top: '20%',
-            width: '500px',
-            height: '500px',
-            borderRadius: '50%',
-            background: `radial-gradient(circle, ${green2}, transparent 70%)`,
-            filter: 'blur(60px)',
-            pointerEvents: 'none'
-          }}
-        />
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], opacity: [0.05, 0.1, 0.05] }}
-          transition={{ duration: 12, repeat: Infinity, delay: 2 }}
-          style={{
-            position: 'absolute',
-            left: '-5%',
-            bottom: '0%',
-            width: '400px',
-            height: '400px',
-            borderRadius: '50%',
-            background: `radial-gradient(circle, ${green1}, transparent 70%)`,
-            filter: 'blur(50px)',
-            pointerEvents: 'none'
-          }}
-        />
-
-        <div style={{
-          maxWidth: '1280px',
-          width: '100%',
-          margin: '0 auto',
-          position: 'relative',
-          zIndex: 3,
-          paddingTop: '70px',
-        }}>
-          <div style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            gap: 'clamp(2rem, 5vw, 3rem)',
-            justifyContent: 'space-between'
-          }}>
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              style={{
-                flex: '1.2',
-                minWidth: '280px'
-              }}
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-                style={{
-                  display: 'inline-block',
-                  background: `rgba(200, 230, 212, 0.15)`,
-                  backdropFilter: 'blur(8px)',
-                  padding: '0.3rem 1rem',
-                  borderRadius: '40px',
-                  fontSize: '0.75rem',
-                  fontWeight: '500',
-                  letterSpacing: '0.5px',
-                  color: green2,
-                  marginBottom: '1.5rem',
-                  border: `0.5px solid ${green2}40`
-                }}
-              >
-                ✓ LICENSED & INSURED PROTECTION
-              </motion.div>
-
-              <motion.h1
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.3 }}
-                style={{
-                  fontSize: 'clamp(2.5rem, 7vw, 4.5rem)',
-                  fontWeight: '800',
-                  lineHeight: '1.15',
-                  color: 'white',
-                  marginBottom: '1.2rem',
-                  letterSpacing: '-0.02em'
-                }}
-              >
-                Your Safety,<br />
-                <span style={{ color: green2, borderBottom: `3px solid ${green2}`, display: 'inline-block' }}>
-                  Our Mission.
-                </span>
-              </motion.h1>
-
-              <motion.p
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 0.9 }}
-                transition={{ delay: 0.4 }}
-                style={{
-                  fontSize: 'clamp(1rem, 2vw, 1.2rem)',
-                  lineHeight: '1.5',
-                  color: 'rgba(255,255,255,0.85)',
-                  maxWidth: '550px',
-                  marginBottom: '2rem'
-                }}
-              >
-                Professional personal and commercial risk management services.
-                We proactively protect your family, business, organization and assets.
-              </motion.p>
-
-              <motion.div
-                initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '1rem',
-                  alignItems: 'center',
-                  marginBottom: '2.5rem'
-                }}
-              />
-            </motion.div>
-
-            {/* Right Content - Image (COMMENTED OUT) */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              style={{
-                flex: '1',
-                minWidth: '280px',
-                position: 'relative'
-              }}
-            >
-              {/* Hero image commented out as requested */}
-            </motion.div>
+      <section className="home-hero">
+        <div className="home-hero-grid">
+          <div className="home-hero-copy">
+            <p className="hero-location">Harare, Zimbabwe</p>
+            <h1>Vigilant.<br /><span>Ready.</span></h1>
+            <p className="hero-description">
+              Professional personal and commercial risk management services.
+              We proactively protect your family, business, organization and assets.
+            </p>
+            <div className="hero-actions">
+              <Link href="/services" className="site-button">Explore our services</Link>
+              <Link href="/contact" className="site-button site-button-outline">Contact us</Link>
+            </div>
+            <p className="hero-assurance"><LuShieldCheck aria-hidden="true" /> Licensed &amp; insured protection</p>
           </div>
+
+          <figure className="home-hero-figure">
+            <div className="home-hero-photo">
+              <Image
+                src={PatrolTeam}
+                alt="Green Patrol officers in uniform at an industrial site"
+                fill
+                preload
+                sizes="(max-width: 456px) calc(100vw - 40px), (max-width: 800px) 416px, (max-width: 1150px) 40vw, 464px"
+              />
+            </div>
+            <figcaption>Green Patrol officers in the field</figcaption>
+          </figure>
         </div>
       </section>
+      <section className="home-section home-services">
+        <div className="section-container">
+          <header className="services-heading">
+            <h2>Security <span>services</span></h2>
+            <p>From commercial sites to personal VIP protection, tailored to your needs.</p>
+          </header>
 
-      {/* Services Section - with PROFESSIONAL ICONS */}
-      <section style={{
-        padding: 'clamp(60px, 8vw, 100px) clamp(20px, 5vw, 50px)',
-        backgroundColor: 'white'
-      }}>
-        <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            style={{ textAlign: 'center', marginBottom: '60px' }}
-          >
-            <span style={{
-              background: '#eef6f2',
-              color: green1,
-              padding: '0.25rem 1rem',
-              borderRadius: '40px',
-              fontWeight: '600',
-              fontSize: '0.8rem',
-              display: 'inline-block',
-              marginBottom: '1rem'
-            }}>
-              WHAT WE OFFER
-            </span>
-            <h2 style={{
-              fontSize: 'clamp(36px, 5vw, 48px)',
-              fontWeight: '700',
-              color: '#1a1a1a',
-              marginBottom: '20px'
-            }}>
-              Risk Management <span style={{ color: green1 }}>For Your Every Need</span>
-            </h2>
-            <p style={{ fontSize: '18px', color: '#666', maxWidth: '600px', margin: '0 auto' }}>
-              From commercial sites to personal VIP protection — tailored to your specifications
-            </p>
-          </motion.div>
-
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: 'clamp(20px, 3vw, 30px)'
-          }}>
+          <div className="home-services-grid">
             {[
               { title: 'Static Guards', desc: 'Visible, uniformed officers at your premises. Deterrence & immediate response.', icon: serviceIcons[0], tag: '24/7 presence' },
               { title: 'Armed Response', desc: 'Licensed tactical units for high-risk assets, banks, and valuable shipments.', icon: serviceIcons[1], tag: 'Rapid deployment' },
@@ -256,34 +82,12 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ y: -10 }}
-                style={{
-                  backgroundColor: '#ffffff',
-                  padding: 'clamp(30px, 4vw, 40px) clamp(20px, 3vw, 30px)',
-                  borderRadius: '24px',
-                  textAlign: 'center',
-                  cursor: 'pointer',
-                  border: `1px solid #e2e8f0`,
-                  transition: 'all 0.3s ease',
-                  boxShadow: '0 8px 20px rgba(0,0,0,0.02)'
-                }}
+                className="home-service-card"
               >
-                <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'center' }}>
-                  {service.icon}
-                </div>
-                <h3 style={{ fontSize: '24px', color: green1, marginBottom: '15px' }}>{service.title}</h3>
-                <p style={{ color: '#666', lineHeight: '1.6', marginBottom: '15px' }}>{service.desc}</p>
-                <span style={{
-                  background: '#eef6f2',
-                  color: green1,
-                  padding: '4px 12px',
-                  borderRadius: '30px',
-                  fontSize: '0.7rem',
-                  fontWeight: '600',
-                  display: 'inline-block'
-                }}>
-                  {service.tag}
-                </span>
+                <div className="service-card-icon">{service.icon}</div>
+                <h3>{service.title}</h3>
+                <p>{service.desc}</p>
+                <span className="service-card-tag">{service.tag}</span>
               </motion.div>
             ))}
           </div>
@@ -291,15 +95,15 @@ export default function Home() {
       </section>
 
       {/* Modern Risk Management Section */}
-      <section style={{
+      <section className="home-section" style={{
         padding: 'clamp(60px, 8vw, 100px) clamp(20px, 5vw, 50px)',
-        backgroundColor: '#f8fbf9'
+        backgroundColor: 'var(--sand)'
       }}>
         <div style={{
           maxWidth: '1200px',
           margin: '0 auto',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
           gap: 'clamp(40px, 5vw, 70px)',
           alignItems: 'center'
         }}>
@@ -341,13 +145,13 @@ export default function Home() {
             </p>
             <ul style={{ listStyle: 'none', padding: 0, color: '#2d5a46' }}>
               <li style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
-                <span>✅</span> <span>Custom risk management plans for each client</span>
+                <LuCheck className="check-icon" size={18} aria-hidden="true" /> <span>Custom risk management plans for each client</span>
               </li>
               <li style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
-                <span>✅</span> <span>Background-checked, trained & insured officers</span>
+                <LuCheck className="check-icon" size={18} aria-hidden="true" /> <span>Background-checked, trained & insured officers</span>
               </li>
               <li style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
-                <span>✅</span> <span>Regular drills & continuous improvement</span>
+                <LuCheck className="check-icon" size={18} aria-hidden="true" /> <span>Regular drills & continuous improvement</span>
               </li>
             </ul>
           </motion.div>
@@ -383,9 +187,9 @@ export default function Home() {
       </section>
 
       {/* Operational Standards Section */}
-      <section style={{
+      <section className="home-section" style={{
         padding: 'clamp(60px, 8vw, 100px) clamp(20px, 5vw, 50px)',
-        backgroundColor: 'white'
+        backgroundColor: 'var(--paper)'
       }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <motion.div
@@ -422,32 +226,32 @@ export default function Home() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))',
             gap: 'clamp(25px, 3vw, 35px)'
           }}>
             {[
               { 
                 title: 'Recruitment & Vetting', 
                 desc: `All applicants are strictly vetted in coordination with ZR Police CID. The company prioritises mature, responsible and trustworthy personnel capable of representing Green Patrol professionally.`,
-                icon: <FaSearch size={32} color={green1} />,
+                icon: <LuSearch size={26} aria-hidden="true" color={green1} />,
                 color: '#e8f0fe'
               },
               { 
                 title: 'Training & Supervision', 
                 desc: `Continuous training and disciplined supervision support strong presentation, site control, reporting quality and alignment with client expectations.`,
-                icon: <MdSecurity size={32} color={green1} />,
+                icon: <LuClipboardCheck size={26} aria-hidden="true" color={green1} />,
                 color: '#e6f4ea'
               },
               { 
                 title: 'Communication & Response', 
                 desc: `Green Patrol places high value on communication, timely operational updates, incident escalation and dependable client support.`,
-                icon: <FaCrosshairs size={32} color={green1} />,
+                icon: <LuRadio size={26} aria-hidden="true" color={green1} />,
                 color: '#fef7e0'
               },
               { 
                 title: 'Risk Assessment Support', 
                 desc: `Professional security surveys and risk assessments are available to help clients identify vulnerabilities and strengthen protection planning.`,
-                icon: <FaShieldAlt size={32} color={green1} />,
+                icon: <LuShieldCheck size={26} aria-hidden="true" color={green1} />,
                 color: '#fce8e6'
               }
             ].map((standard, index) => (
@@ -457,7 +261,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ y: -8, transition: { duration: 0.2 } }}
+                className="home-standard-card"
                 style={{
                   backgroundColor: 'white',
                   borderRadius: '28px',
@@ -502,9 +306,9 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section style={{
+      <section className="home-section home-cta" style={{
         padding: 'clamp(60px, 8vw, 100px) clamp(20px, 5vw, 50px)',
-        background: `linear-gradient(115deg, #092b1d, #123f2c)`,
+        background: 'var(--dark-panel)',
         color: 'white',
         textAlign: 'center'
       }}>
@@ -530,44 +334,13 @@ export default function Home() {
             No obligation, just expert advice. We'll analyze your current setup and recommend improvements. 24/7 support guaranteed.
           </p>
           <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/contact">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                style={{
-                  background: green2,
-                  color: green1,
-                  border: 'none',
-                  padding: 'clamp(15px, 2vw, 18px) clamp(40px, 5vw, 50px)',
-                  fontSize: 'clamp(16px, 2vw, 18px)',
-                  fontWeight: '700',
-                  borderRadius: '60px',
-                  cursor: 'pointer'
-                }}
-              >
-                Request Consultation →
-              </motion.button>
-            </Link>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              style={{
-                background: 'transparent',
-                border: `1.5px solid ${green2}`,
-                color: 'white',
-                padding: 'clamp(15px, 2vw, 18px) clamp(40px, 5vw, 50px)',
-                fontSize: 'clamp(16px, 2vw, 18px)',
-                fontWeight: '700',
-                borderRadius: '60px',
-                cursor: 'pointer'
-              }}
-            >
-              Call Now: +263 242 257 156/7
-            </motion.button>
+            <Link href="/contact" className="site-button">Request consultation</Link>
+            <a href="tel:+263242257156" className="site-button site-button-outline">Call +263 242 257 156</a>
           </div>
         </motion.div>
       </section>
 
+      </main>
       <Footer />
     </div>
   )
