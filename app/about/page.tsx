@@ -29,12 +29,12 @@ export default function AboutPage() {
             image: 'https://pbs.twimg.com/profile_images/1310798303630626816/NI4WFGq4_400x400.jpg'
         },
         generalManager: {
-            name: 'Issac Zhou',
+            name: 'Moses Chibhamu',
             title: 'Acting General Manager',
             image: '/acting-general-manager.png'
         },
         operationsManager: {
-            name: 'Sarah Moyo',
+            name: 'Solomon Pelatu',
             title: 'Operations Manager'
         }
     }
@@ -127,12 +127,12 @@ export default function AboutPage() {
                                 position: 'relative'
                             }}>
                                 {/* Image placeholder - uncomment when image is available */}
-                                 <Image
+                                <Image
                                     src={leadershipTeam.chairman.image}
                                     alt={leadershipTeam.chairman.name}
                                     fill
                                     style={{ objectFit: 'cover' }}
-                                /> 
+                                />
                                 <div style={{
                                     width: '100%',
                                     height: '100%',
@@ -196,7 +196,7 @@ export default function AboutPage() {
                                     color: '#666',
                                     lineHeight: '1.6'
                                 }}>
-                                    Under my leadership, GreenPatrol has grown from a vision to one of the most trusted security providers in the region. 
+                                    Under my leadership, GreenPatrol has grown from a vision to one of the most trusted security providers in the region.
                                     Our commitment to integrity, excellence, and innovation remains unwavering as we continue to protect what matters most to our clients.
                                 </p>
                             </div>
