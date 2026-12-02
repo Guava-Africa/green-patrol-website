@@ -4,7 +4,8 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import Image from 'next/image'
-import PatrolTeam from '@/public/20260507_101313.webp'
+import PatrolTeam from '@/public/profile/patrol-team.webp'
+import OperationsDesk from '@/public/profile/operations-desk.webp'
 import { LuCctv, LuCheck, LuClipboardCheck, LuPawPrint, LuRadio, LuSearch, LuShield, LuShieldCheck, LuSiren, LuUserRoundCheck } from 'react-icons/lu'
 
 export default function Home() {
@@ -50,13 +51,13 @@ export default function Home() {
             <div className="home-hero-photo">
               <Image
                 src={PatrolTeam}
-                alt="Green Patrol officers in uniform at an industrial site"
+                alt="Six Green Patrol officers standing together in uniform"
                 fill
                 preload
                 sizes="(max-width: 456px) calc(100vw - 40px), (max-width: 800px) 416px, (max-width: 1150px) 40vw, 464px"
               />
             </div>
-            <figcaption>Green Patrol officers in the field</figcaption>
+            <figcaption>Green Patrol team</figcaption>
           </figure>
         </div>
       </section>
@@ -161,27 +162,13 @@ export default function Home() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '24px'
-            }}
           >
-            <div style={{
-              borderRadius: '28px',
-              overflow: 'hidden',
-              boxShadow: '0 15px 30px -12px rgba(0,0,0,0.15)',
-              border: `1px solid ${green2}60`,
-              background: '#ffffff'
-            }}>
-              <div style={{
-                background: '#e9f3ef',
-                padding: '1rem',
-                textAlign: 'center'
-              }}>
-                <img src={'/20260507_101000.webp'} alt="Security Operations" style={{ width: '100%', borderRadius: '16px' }} />
-              </div>
-            </div>
+            <Image
+              src={OperationsDesk}
+              alt="A Green Patrol officer at a desk with a laptop"
+              className="profile-operations-photo"
+              sizes="(max-width: 680px) 90vw, (max-width: 1300px) 45vw, 570px"
+            />
           </motion.div>
         </div>
       </section>

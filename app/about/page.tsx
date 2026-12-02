@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { LuEye, LuTarget, LuUserRound } from 'react-icons/lu'
 import Image from 'next/image'
+import OfficersOnSite from '@/public/profile/officers-on-site.webp'
 
 export default function AboutPage() {
     const [isMobile, setIsMobile] = useState(false)
@@ -274,24 +275,33 @@ export default function AboutPage() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         style={{ textAlign: 'center', marginBottom: isMobile ? '40px' : '60px' }}
+                        className="profile-overview"
                     >
-                        <h2 style={{
-                            fontSize: isMobile ? '28px' : '36px',
-                            color: green1,
-                            marginBottom: '20px'
-                        }}>
-                            WHO WE ARE
-                        </h2>
-                        <p style={{
-                            color: '#666',
-                            lineHeight: '1.8',
-                            maxWidth: '900px',
-                            margin: '0 auto',
-                            fontSize: isMobile ? '15px' : '16px',
-                            padding: isMobile ? '0 10px' : '0'
-                        }}>
-                            GreenPatrol is a dynamic, customer-focused security company providing dependable protection solutions for commercial, institutional, agricultural, healthcare, and high-profile environments. Built on discipline, integrity, and operational readiness, we deliver excellence through meticulous recruitment, continuous training, strategic deployment, and proactive client engagement. Backed by an experienced management team with expertise in security training, surveys, and consultancy, we provide modern, effective solutions tailored to add real value to your business. At GreenPatrol, we believe security is a partnership, working closely with our clients to achieve exceptional results.
-                        </p>
+                        <div>
+                            <h2 style={{
+                                fontSize: isMobile ? '28px' : '36px',
+                                color: green1,
+                                marginBottom: '20px'
+                            }}>
+                                WHO WE ARE
+                            </h2>
+                            <p style={{
+                                color: '#666',
+                                lineHeight: '1.8',
+                                maxWidth: '900px',
+                                margin: '0 auto',
+                                fontSize: isMobile ? '15px' : '16px',
+                                padding: isMobile ? '0 10px' : '0'
+                            }}>
+                                GreenPatrol is a dynamic, customer-focused security company providing dependable protection solutions for commercial, institutional, agricultural, healthcare, and high-profile environments. Built on discipline, integrity, and operational readiness, we deliver excellence through meticulous recruitment, continuous training, strategic deployment, and proactive client engagement. Backed by an experienced management team with expertise in security training, surveys, and consultancy, we provide modern, effective solutions tailored to add real value to your business. At GreenPatrol, we believe security is a partnership, working closely with our clients to achieve exceptional results.
+                            </p>
+                        </div>
+                        <Image
+                            src={OfficersOnSite}
+                            alt="Green Patrol officers assembled outside beside a patrol vehicle"
+                            className="profile-overview-photo"
+                            sizes="(max-width: 760px) 90vw, (max-width: 1300px) 36vw, 420px"
+                        />
                     </motion.div>
                 </div>
             </section>

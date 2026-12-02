@@ -3,6 +3,10 @@ import { motion } from 'framer-motion'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
+import Image from 'next/image'
+import OnSiteGuard from '@/public/profile/on-site-guard.webp'
+import IndustrialGuard from '@/public/profile/industrial-guard.webp'
+import DigitalSecurity from '@/public/profile/digital-security.webp'
 import { LuCctv, LuPawPrint, LuSearch, LuShield, LuSiren, LuUserRoundCheck } from 'react-icons/lu'
 
 export default function ServicesPage() {
@@ -137,6 +141,12 @@ export default function ServicesPage() {
         }
     }
 
+    const servicePhotos = [
+        { image: OnSiteGuard, alt: 'Uniformed Green Patrol officer outside a commercial building', caption: 'Commercial guarding' },
+        { image: IndustrialGuard, alt: 'Uniformed Green Patrol officer at a quarry', caption: 'Industrial site security' },
+        { image: DigitalSecurity, alt: '', caption: 'Digital security' }
+    ]
+
     // Responsive grid for mobile
     const getGridStyles = () => {
         if (typeof window !== 'undefined' && window.innerWidth <= 768) {
@@ -178,6 +188,18 @@ export default function ServicesPage() {
 
             {/* Services Grid - 3x3 on desktop */}
             <section style={styles.servicesSection}>
+                <div className="profile-service-photos">
+                    {servicePhotos.map(({ image, alt, caption }) => (
+                        <figure key={caption}>
+                            <Image
+                                src={image}
+                                alt={alt}
+                                sizes="(max-width: 650px) 90vw, (max-width: 1300px) 30vw, 400px"
+                            />
+                            <figcaption>{caption}</figcaption>
+                        </figure>
+                    ))}
+                </div>
                 <div style={getGridStyles()}>
                     {services.map((service, index) => (
                         <motion.div
