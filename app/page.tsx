@@ -4,8 +4,8 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import Image from 'next/image'
-import PatrolTeam from '@/public/profile/patrol-team.webp'
-import OperationsDesk from '@/public/profile/operations-desk.webp'
+import PatrolTeam from '@/public/profile/patrol-team.jpeg'
+import OperationsDesk from '@/public/profile/operations-desk.png'
 import { LuCctv, LuCheck, LuClipboardCheck, LuPawPrint, LuRadio, LuSearch, LuShield, LuShieldCheck, LuSiren, LuUserRoundCheck } from 'react-icons/lu'
 
 export default function Home() {

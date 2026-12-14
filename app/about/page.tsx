@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { LuEye, LuTarget, LuUserRound } from 'react-icons/lu'
 import Image from 'next/image'
-import OfficersOnSite from '@/public/profile/officers-on-site.webp'
+import OfficersOnSite from '@/public/profile/officers-on-site.jpeg'
 
 export default function AboutPage() {
     const [isMobile, setIsMobile] = useState(false)
@@ -24,10 +24,10 @@ export default function AboutPage() {
     // Leadership team data
     const leadershipTeam = {
         chairman: {
-            name: 'Eng. Tafadzwa Muguti',
-            title: 'Group Chairman',
+            name: 'Advocate Blessing Diza',
+            title: 'Chairperson',
             quote: '"Security is not just about protecting assets — it\'s about protecting dreams, families, and futures. At GreenPatrol, we build trust through action, not promises."',
-            image: 'https://pbs.twimg.com/profile_images/1310798303630626816/NI4WFGq4_400x400.jpg'
+            image: '/chairman.jpeg'
         },
         generalManager: {
             name: 'Moses Chibhamu',
