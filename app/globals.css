@@ -12,8 +12,15 @@
   --display: "Arial Black", "Arial Bold", Arial, sans-serif;
   --dark-panel: linear-gradient(112deg, #080e0a 20%, #1b3123 100%);
   --weave:
-    repeating-conic-gradient(from 45deg, transparent 0 25%, #201e18 0 50%) center / 32px 32px,
-    repeating-linear-gradient(90deg, var(--gold) 0 16px, #d38454 16px 32px, #8f9d69 32px 48px, #e8cb8e 48px 64px);
+    repeating-conic-gradient(from 45deg, transparent 0 25%, #201e18 0 50%)
+      center / 32px 32px,
+    repeating-linear-gradient(
+      90deg,
+      var(--gold) 0 16px,
+      #d38454 16px 32px,
+      #8f9d69 32px 48px,
+      #e8cb8e 48px 64px
+    );
 }
 
 @theme inline {
@@ -80,8 +87,20 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    repeating-linear-gradient(45deg, transparent 0 18px, #efb75e45 18px 19px, transparent 19px 26px, #efb75e45 26px 27px),
-    repeating-linear-gradient(-45deg, transparent 0 18px, #efb75e45 18px 19px, transparent 19px 26px, #efb75e45 26px 27px);
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 18px,
+      #efb75e45 18px 19px,
+      transparent 19px 26px,
+      #efb75e45 26px 27px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 18px,
+      #efb75e45 18px 19px,
+      transparent 19px 26px,
+      #efb75e45 26px 27px
+    );
   mask-image: linear-gradient(100deg, transparent 22%, #000);
   opacity: 0.45;
 }
@@ -103,21 +122,22 @@ body {
 }
 
 .home-hero {
-  padding: clamp(8.5rem, 11vw, 10rem) max(1.25rem, 5vw) 4rem;
+  padding: clamp(7.5rem, 11vw, 9rem) max(1.25rem, 5vw) clamp(3rem, 6vw, 5rem);
   background: var(--dark-panel);
 }
 
 .home-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
-  gap: clamp(1.75rem, 5vw, 4.5rem);
+  gap: clamp(2rem, 5vw, 5rem);
   max-width: 75rem;
   margin-inline: auto;
 }
 
 .home-hero-copy {
   container-type: inline-size;
+  max-width: 39rem;
 }
 
 .hero-location {
@@ -141,10 +161,10 @@ body {
 }
 
 .home-hero h1 {
-  font: 900 min(7.5rem, 19cqi)/0.87 var(--display);
+  font: 900 min(6rem, 16cqi)/0.92 var(--display);
   letter-spacing: -0.075em;
   text-transform: uppercase;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .home-hero h1 span {
@@ -225,16 +245,19 @@ body {
 .home-hero-figure {
   position: relative;
   width: 100%;
-  max-width: 29rem;
+  max-width: 36rem;
   justify-self: end;
   margin: 0;
 }
 
 .home-hero-photo {
   position: relative;
-  aspect-ratio: 3 / 2;
+  width: 100%;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   border-radius: 8px;
+  border: 1px solid #efb75e66;
+  box-shadow: 0.6rem 0.6rem 0 #080e0a;
   background: var(--forest);
 }
 
@@ -248,17 +271,14 @@ body {
 
 .home-hero-photo img {
   object-fit: cover;
-  object-position: 50% 34%;
-  filter: saturate(0.72) contrast(1.17);
+  object-position: center 34%;
+  filter: saturate(0.82) contrast(1.12);
 }
 
 .home-hero-figure figcaption {
-  position: absolute;
-  inset-inline-start: 1.25rem;
-  bottom: 1.6rem;
-  color: var(--paper);
+  margin-top: 0.8rem;
+  color: #e4dfcf;
   font-size: 0.875rem;
-  font-weight: 700;
 }
 
 .interior-hero {
@@ -396,17 +416,6 @@ body {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 800px) {
-  .home-hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .home-hero-figure {
-    max-width: 26rem;
-    justify-self: start;
-  }
-}
-
 @media (max-width: 768px) {
   .site-brand-logo {
     height: 62px;
@@ -415,6 +424,23 @@ body {
   .home-hero,
   .interior-hero {
     padding-top: 7.5rem !important;
+  }
+
+  .home-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-hero-copy {
+    max-width: 36rem;
+  }
+
+  .home-hero-photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  .home-hero-figure {
+    max-width: 36rem;
+    justify-self: start;
   }
 }
 
