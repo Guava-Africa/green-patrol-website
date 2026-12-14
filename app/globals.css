@@ -253,7 +253,7 @@ body {
 .home-hero-photo {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 8px;
   border: 1px solid #efb75e66;
