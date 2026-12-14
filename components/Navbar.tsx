@@ -90,20 +90,20 @@ export default function Navbar() {
                         height={76}
                         className="site-brand-logo"
                     />
-                    <span>Green Patrol</span>
+                    {/* <span>Green Patrol</span> */}
                 </Link>
 
                 {/* Desktop Navigation - ALL ITEMS ALIGNED */}
                 {!isMobile && (
-                    <div style={{ 
-                        display: 'flex', 
-                        gap: '40px', 
+                    <div style={{
+                        display: 'flex',
+                        gap: '40px',
                         alignItems: 'center',
                         height: '100%'
                     }}>
                         {/* Home Link */}
-                        <Link 
-                            href="/" 
+                        <Link
+                            href="/"
                             style={{
                                 color: isActive('/') ? green2 : 'white',
                                 textDecoration: 'none',
@@ -130,8 +130,8 @@ export default function Navbar() {
                         </Link>
 
                         {/* Services Link */}
-                        <Link 
-                            href="/services" 
+                        <Link
+                            href="/services"
                             style={{
                                 color: isActive('/services') ? green2 : 'white',
                                 textDecoration: 'none',
@@ -156,11 +156,11 @@ export default function Navbar() {
                                 }} />
                             )}
                         </Link>
-                        
+
                         {/* About with Dropdown */}
-                        <div 
+                        <div
                             ref={dropdownRef}
-                            style={{ 
+                            style={{
                                 position: 'relative',
                                 display: 'inline-block'
                             }}
@@ -204,7 +204,7 @@ export default function Navbar() {
                                     }} />
                                 )}
                             </button>
-                            
+
                             {/* Dropdown Menu */}
                             {aboutDropdownOpen && (
                                 <div
@@ -226,8 +226,8 @@ export default function Navbar() {
                                         overflow: 'hidden',
                                         boxShadow: '0 10px 25px -5px rgba(0,0,0,0.3)'
                                     }}>
-                                        <Link 
-                                            href="/about" 
+                                        <Link
+                                            href="/about"
                                             style={{
                                                 display: 'block',
                                                 padding: '12px 20px',
@@ -253,8 +253,8 @@ export default function Navbar() {
                                                 }} />
                                             )}
                                         </Link>
-                                        <Link 
-                                            href="/governance" 
+                                        <Link
+                                            href="/governance"
                                             style={{
                                                 display: 'block',
                                                 padding: '12px 20px',
@@ -283,10 +283,10 @@ export default function Navbar() {
                                 </div>
                             )}
                         </div>
-                        
+
                         {/* Contact Link */}
-                        <Link 
-                            href="/contact" 
+                        <Link
+                            href="/contact"
                             style={{
                                 color: isActive('/contact') ? green2 : 'white',
                                 textDecoration: 'none',
@@ -435,10 +435,10 @@ export default function Navbar() {
                         }}>
                             Services
                         </Link>
-                        
+
                         {/* Mobile About with dropdown */}
                         <div style={{ width: '100%', textAlign: 'center' }}>
-                            <div 
+                            <div
                                 onClick={() => setAboutDropdownOpen(!aboutDropdownOpen)}
                                 style={{
                                     color: isAboutActive ? green1 : green1,
@@ -500,7 +500,7 @@ export default function Navbar() {
                                 </div>
                             )}
                         </div>
-                        
+
                         <Link href="/contact" onClick={() => setMobileMenuOpen(false)} style={{
                             color: isActive('/contact') ? green1 : green1,
                             textDecoration: 'none',
